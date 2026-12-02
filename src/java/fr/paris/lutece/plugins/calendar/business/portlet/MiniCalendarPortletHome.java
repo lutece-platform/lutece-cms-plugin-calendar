@@ -51,6 +51,16 @@ public class MiniCalendarPortletHome extends PortletHome
     private static IMiniCalendarPortletDAO _dao = CDI.current( ).select( IMiniCalendarPortletDAO.class ).get( );
 
     /**
+     * Returns the instance of the portlet home
+     *
+     * @return the instance of the portlet home
+     */
+    public static PortletHome getInstance( )
+    {
+        return CDI.current( ).select( MiniCalendarPortletHome.class ).get( );
+    }
+
+    /**
      * Constructor
      */
     public MiniCalendarPortletHome( )

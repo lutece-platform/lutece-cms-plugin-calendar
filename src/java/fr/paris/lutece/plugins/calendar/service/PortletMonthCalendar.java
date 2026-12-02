@@ -50,7 +50,6 @@ import java.util.GregorianCalendar;
 import java.util.List;
 import java.util.Locale;
 
-import jakarta.enterprise.inject.spi.CDI;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.apache.commons.lang3.StringUtils;
@@ -124,7 +123,7 @@ public final class PortletMonthCalendar
         String strPageId = ( request != null ) ? request.getParameter( Constants.PARAMETER_PAGE_ID ) : StringUtils.EMPTY;
         String [ ] arrayCalendarIds = Utils.getCalendarIds( request );
         Plugin plugin = PluginService.getPlugin( Constants.PLUGIN_NAME );
-        CalendarSearchService searchService = CDI.current( ).select( CalendarSearchService.class ).get( );
+        CalendarSearchService searchService = CalendarSearchService.getInstance( );
 
         boolean bDone = false;
         boolean bStarted = false;

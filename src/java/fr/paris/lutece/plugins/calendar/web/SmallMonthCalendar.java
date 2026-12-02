@@ -33,7 +33,6 @@
  */
 package fr.paris.lutece.plugins.calendar.web;
 
-import jakarta.enterprise.inject.spi.CDI;
 import fr.paris.lutece.plugins.calendar.business.Agenda;
 import fr.paris.lutece.plugins.calendar.business.CalendarHome;
 import fr.paris.lutece.plugins.calendar.business.Event;
@@ -204,7 +203,7 @@ public final class SmallMonthCalendar
 
         if ( agenda.hasEvents( strDate ) )
         {
-            listEvent = CDI.current( ).select( CalendarSearchService.class ).get( ).getSearchResults( strAgendaIds, null, StringUtils.EMPTY,
+            listEvent = CalendarSearchService.getInstance( ).getSearchResults( strAgendaIds, null, StringUtils.EMPTY,
                     date, date, plugin );
         }
         else

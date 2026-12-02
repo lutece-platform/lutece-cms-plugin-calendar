@@ -45,6 +45,7 @@ import fr.paris.lutece.portal.service.util.AppLogService;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.enterprise.inject.spi.CDI;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -66,6 +67,18 @@ public class CalendarSearchService
 
     @Inject
     private CalendarSearchEngine _engine;
+
+    /**
+     * Returns the instance of the service, for a class the CDI container does not manage
+     *
+     * @return the instance of the service
+     * @deprecated inject the service in a CDI bean; this getter stays for the classes the container does not manage and for the other plugins
+     */
+    @Deprecated
+    public static CalendarSearchService getInstance( )
+    {
+        return CDI.current( ).select( CalendarSearchService.class ).get( );
+    }
 
     /**
      * Return search results

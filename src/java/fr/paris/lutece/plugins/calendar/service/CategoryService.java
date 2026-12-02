@@ -51,6 +51,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.context.Initialized;
 import jakarta.enterprise.event.Observes;
 import jakarta.servlet.ServletContext;
+import jakarta.enterprise.inject.spi.CDI;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -66,6 +67,18 @@ import java.util.List;
 public class CategoryService implements ImageResourceProvider
 {
     private static final String IMAGE_RESOURCE_TYPE_ID = "icon_category";
+
+    /**
+     * Returns the instance of the service, for a class the CDI container does not manage
+     *
+     * @return the instance of the service
+     * @deprecated inject the service in a CDI bean; this getter stays for the classes the container does not manage and for the other plugins
+     */
+    @Deprecated
+    public static CategoryService getInstance( )
+    {
+        return CDI.current( ).select( CategoryService.class ).get( );
+    }
 
     /**
      * Registers the provider of the category icons when the application starts

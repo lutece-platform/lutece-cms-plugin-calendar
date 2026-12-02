@@ -54,6 +54,16 @@ public class CalendarPortletHome extends PortletHome
     private static ICalendarPortletDAO _dao = CDI.current( ).select( ICalendarPortletDAO.class ).get( );
 
     /**
+     * Returns the instance of the portlet home
+     *
+     * @return the instance of the portlet home
+     */
+    public static PortletHome getInstance( )
+    {
+        return CDI.current( ).select( CalendarPortletHome.class ).get( );
+    }
+
+    /**
      * Constructor
      */
     public CalendarPortletHome( )

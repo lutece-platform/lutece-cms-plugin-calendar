@@ -34,7 +34,6 @@
 package fr.paris.lutece.plugins.calendar.business.portlet;
 
 import fr.paris.lutece.plugins.calendar.service.EventProposals;
-import jakarta.enterprise.inject.spi.CDI;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -247,7 +246,7 @@ public class CalendarPortlet extends PortletHtmlContent
      */
     public void update( )
     {
-        CDI.current( ).select( CalendarPortletHome.class ).get( ).update( this );
+        CalendarPortletHome.getInstance( ).update( this );
     }
 
     /**
@@ -255,7 +254,7 @@ public class CalendarPortlet extends PortletHtmlContent
      */
     public void remove( )
     {
-        CDI.current( ).select( CalendarPortletHome.class ).get( ).remove( this );
+        CalendarPortletHome.getInstance( ).remove( this );
     }
 
     @Override
