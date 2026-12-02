@@ -33,7 +33,6 @@
  */
 package fr.paris.lutece.plugins.calendar.web;
 
-import jakarta.enterprise.inject.spi.CDI;
 import fr.paris.lutece.plugins.calendar.business.Event;
 import fr.paris.lutece.plugins.calendar.business.MultiAgenda;
 import fr.paris.lutece.plugins.calendar.business.MultiAgendaEvent;
@@ -81,7 +80,7 @@ public class DayCalendarView implements CalendarView
         {
             Date date = Utils.getDate( strDate );
             Plugin plugin = PluginService.getPlugin( Constants.PLUGIN_NAME );
-            List<Event> listIndexedEvents = CDI.current( ).select( CalendarSearchService.class ).get( ).getSearchResults(
+            List<Event> listIndexedEvents = CalendarSearchService.getInstance( ).getSearchResults(
                     agenda.getAgendaIds( ), null, "", date, date, plugin );
 
             for ( Event event : listIndexedEvents )

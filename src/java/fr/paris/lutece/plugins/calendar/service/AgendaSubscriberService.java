@@ -67,6 +67,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.enterprise.inject.spi.CDI;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -130,6 +131,18 @@ public class AgendaSubscriberService
     private static final String URL_JSP_SUBSCRIPTION_NOTIFICATION = "jsp/site/plugins/calendar/DoSubscriptionCalendar.jsp";
     private static final String URL_JSP_SUBSCRIPTION_REDIRECTION = "plugins/calendar/DoSubscriptionCalendar.jsp";
     private static final String URL_JSP_PAGE_PORTAL = "jsp/site/Portal.jsp";
+
+    /**
+     * Returns the instance of the service, for a class the CDI container does not manage
+     *
+     * @return the instance of the service
+     * @deprecated inject the service in a CDI bean; this getter stays for the classes the container does not manage and for the other plugins
+     */
+    @Deprecated
+    public static AgendaSubscriberService getInstance( )
+    {
+        return CDI.current( ).select( AgendaSubscriberService.class ).get( );
+    }
 
     /**
      * Performs the subscription process

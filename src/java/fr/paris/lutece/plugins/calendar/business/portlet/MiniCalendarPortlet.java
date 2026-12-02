@@ -33,7 +33,6 @@
  */
 package fr.paris.lutece.plugins.calendar.business.portlet;
 
-import jakarta.enterprise.inject.spi.CDI;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -192,7 +191,7 @@ public class MiniCalendarPortlet extends PortletHtmlContent
             dateEnd = dateBegin;
         }
 
-        List<Event> listEvent = CDI.current( ).select( CalendarSearchService.class ).get( ).getSearchResults( arrayCalendar, null,
+        List<Event> listEvent = CalendarSearchService.getInstance( ).getSearchResults( arrayCalendar, null,
                 StringUtils.EMPTY, dateBegin, dateEnd, pluginCalendar );
         List<Map<String, Object>> listEvents = new ArrayList<>( );
 
@@ -252,7 +251,7 @@ public class MiniCalendarPortlet extends PortletHtmlContent
      */
     public void update( )
     {
-        CDI.current( ).select( MiniCalendarPortletHome.class ).get( ).update( this );
+        MiniCalendarPortletHome.getInstance( ).update( this );
     }
 
     /**
@@ -260,7 +259,7 @@ public class MiniCalendarPortlet extends PortletHtmlContent
      */
     public void remove( )
     {
-        CDI.current( ).select( MiniCalendarPortletHome.class ).get( ).remove( this );
+        MiniCalendarPortletHome.getInstance( ).remove( this );
     }
 
     @Override

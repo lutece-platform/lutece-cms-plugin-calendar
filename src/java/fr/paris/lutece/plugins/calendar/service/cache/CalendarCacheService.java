@@ -40,6 +40,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.context.Initialized;
 import jakarta.enterprise.event.Observes;
 import jakarta.servlet.ServletContext;
+import jakarta.enterprise.inject.spi.CDI;
 
 
 /**
@@ -50,6 +51,18 @@ public class CalendarCacheService extends AbstractCacheableService<String, Objec
 {
     // CONSTANTS
     private static final String SERVICE_NAME = "Calendar Cache Service";
+
+    /**
+     * Returns the instance of the service, for a class the CDI container does not manage
+     *
+     * @return the instance of the service
+     * @deprecated inject the service in a CDI bean; this getter stays for the classes the container does not manage and for the other plugins
+     */
+    @Deprecated
+    public static CalendarCacheService getInstance( )
+    {
+        return CDI.current( ).select( CalendarCacheService.class ).get( );
+    }
 
     /**
      * Initialize the cache
