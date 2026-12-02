@@ -1,4 +1,4 @@
-<#assign createCalendarButton><@aButton href='jsp/admin/plugins/calendar/ManageCalendars.jsp?view=createCalendar' size='sm' color='primary' buttonIcon='plus' title='#i18n{calendar.dashboard.addCalendar}' hideTitle=['all'] /></#assign>
+<#assign createCalendarButton><@aButton href='jsp/admin/plugins/calendar/ManageCalendars.jsp?view=createCalendar' size='sm' color='primary' buttonIcon='plus' title='#i18n{portal.util.labelCreate}' hideTitle=['xs'] /></#assign>
 <@adminDashboardWidget id='calendar_dashboard' title='#i18n{calendar.dashboard.calendarsList}' url=url boxIcon='calendar' iconColor='blue' headerActions=createCalendarButton flush=true>
 	<#include "/admin/plugins/calendar/calendar_dashboard.html" />
 </@adminDashboardWidget>
